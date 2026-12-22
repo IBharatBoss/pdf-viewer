@@ -1,0 +1,1152 @@
+/* ==========================================================================
+   Folio PDF — Apple-Inspired Minimalist White UI & Liquid-Glass Dock
+   ========================================================================== */
+
+:root {
+  --bg: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.94);
+  --ink: #111111;
+  --ink-muted: #6E6E73;
+  --ink-faint: #AEAEB2;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+  --accent: #111111;
+  --danger: #DC2626;
+  --shadow-dock: 0 10px 32px rgba(0, 0, 0, 0.10), 0 2px 6px rgba(0, 0, 0, 0.05);
+  --shadow-pop: 0 16px 40px rgba(0, 0, 0, 0.12), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* ==========================================================================
+   HOME VIEW (Pure White, Cardless, Zero Editing Tools)
+   ========================================================================== */
+
+.home-view {
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  padding: calc(16px + var(--safe-top)) 20px calc(24px + var(--safe-bottom));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.home-header {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+}
+
+.brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: var(--danger);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.home-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-pill {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F5F5F7;
+}
+
+.install-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line-strong);
+  background: #FFFFFF;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s var(--spring), background 0.15s ease;
+}
+
+.install-pill svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.install-pill:active {
+  transform: scale(0.95);
+}
+
+.home-center {
+  width: 100%;
+  max-width: 560px;
+  margin: auto;
+  padding: 28px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.dropzone {
+  border: 1.5px dashed rgba(0, 0, 0, 0.14);
+  border-radius: 26px;
+  padding: 48px 24px;
+  text-align: center;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: border-color 0.2s ease, transform 0.25s var(--spring), background 0.2s ease;
+  outline: none;
+}
+
+.dropzone:hover,
+.dropzone:focus-visible {
+  border-color: rgba(0, 0, 0, 0.34);
+  background: #FAFAFC;
+}
+
+.dropzone.drag-over {
+  border-color: var(--ink);
+  background: #F5F5F7;
+  transform: scale(1.015);
+}
+
+.dropzone:active {
+  transform: scale(0.985);
+}
+
+.dropzone-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  border-radius: 14px;
+  background: #F5F5F7;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+}
+
+.dropzone-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dropzone-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.dropzone-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+/* Offline Library */
+.library-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.library-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.library-header h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.library-count {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
+.library-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.library-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 6px;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.library-item:hover {
+  background: #FAFAFC;
+}
+
+.library-item:active {
+  background: #F2F2F7;
+}
+
+.lib-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: #FEF2F2;
+  color: var(--danger);
+  font-size: 10px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.lib-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.lib-name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -0.01em;
+}
+
+.lib-meta {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.lib-del {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--ink-faint);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.lib-del:hover {
+  color: var(--danger);
+  background: #FEF2F2;
+}
+
+.lib-del svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+/* ==========================================================================
+   READER VIEW & EYE-CARE READING FILTERS (Phase 2 Hook Ready)
+   ========================================================================== */
+
+.reader-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.pdf-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #F7F7F8;
+  padding: calc(12px + var(--safe-top)) 10px calc(86px + var(--safe-bottom));
+  transition: background 0.25s ease;
+}
+
+.pdf-viewport[data-filter="paper"] {
+  background: #EFE9DC;
+}
+
+.pdf-viewport[data-filter="night"] {
+  background: #141416;
+}
+
+.pages-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  min-height: 100%;
+}
+
+/* Page wrapper filter hooks (UI Dock stays pure Apple frosted white) */
+.pdf-viewport[data-filter="paper"] .pdf-page-canvas {
+  filter: sepia(0.24) brightness(0.97) contrast(0.98);
+}
+
+.pdf-viewport[data-filter="night"] .pdf-page-canvas {
+  filter: invert(0.92) hue-rotate(180deg) contrast(0.95);
+}
+
+/* Phase 1 Clean Ready Placeholder (Auto-replaced when Phase 2 loads) */
+.phase1-ready-card {
+  margin: auto;
+  max-width: 420px;
+  width: 100%;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.pdf-viewport[data-filter="night"] .phase1-ready-card {
+  background: #1F1F22;
+  color: #F5F5F7;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.phase1-ready-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.phase1-ready-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Desktop Custom Ink Cursor */
+.ink-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0;
+  border: 1.5px solid var(--ink);
+  transform: translate(-50%, -50%);
+  transition: opacity 0.12s ease;
+}
+
+/* ==========================================================================
+   LIQUID-GLASS MORPHING DOCK & COLLAPSED CORNER FAB
+   ========================================================================== */
+
+.dock-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(18px + var(--safe-bottom));
+  z-index: 45;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-strong);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  box-shadow: var(--shadow-dock);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  animation: fabPopIn 0.34s var(--spring);
+  transition: transform 0.2s var(--spring);
+}
+
+.dock-fab:active {
+  transform: scale(0.90);
+}
+
+.dock-fab svg {
+  width: 19px;
+  height: 19px;
+}
+
+.fab-dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+@keyframes fabPopIn {
+  from { opacity: 0; transform: scale(0.65) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dock-shell {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + var(--safe-bottom));
+  transform: translateX(-50%) translateY(0) scale(1);
+  z-index: 50;
+  max-width: calc(100vw - 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.34s var(--spring), opacity 0.24s ease;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.dock-shell.collapsed {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(20px) scale(0.86);
+}
+
+.dock-bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  box-shadow: var(--shadow-dock);
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: calc(100vw - 16px);
+}
+
+.dock-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.dock-btn {
+  width: 33px;
+  height: 33px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  touch-action: manipulation;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.16s var(--spring);
+}
+
+.dock-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.055);
+}
+
+.dock-btn:active:not(:disabled) {
+  transform: scale(0.88);
+}
+
+.dock-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.dock-btn-subtle {
+  color: var(--ink-muted);
+}
+
+/* Unmistakable Active Tool Lock Highlight */
+.dock-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+.dock-btn.active:hover {
+  background: #222222;
+}
+
+.tool-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.tool-tune-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.22);
+  background: #111111;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 2px;
+  transition: transform 0.16s var(--spring);
+}
+
+.tool-tune-dot:active {
+  transform: scale(0.85);
+}
+
+.tool-tune-badge {
+  height: 18px;
+  min-width: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: #F5F5F7;
+  color: var(--ink);
+  font-size: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-right: 2px;
+}
+
+.page-pill {
+  height: 28px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.045);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  transition: background 0.15s ease;
+}
+
+.page-pill:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.page-slash {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   FLOATING POPOVERS
+   ========================================================================== */
+
+.popover {
+  width: 248px;
+  max-width: calc(100vw - 24px);
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--surface-strong);
+  backdrop-filter: blur(26px) saturate(180%);
+  -webkit-backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-pop);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  animation: popIn 0.24s var(--spring);
+}
+
+.popover-compact {
+  width: 170px;
+  padding: 8px 10px;
+}
+
+.popover-wide {
+  width: 276px;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pop-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pop-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  min-width: 46px;
+}
+
+.pop-val {
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 32px;
+  text-align: right;
+}
+
+.pop-slider {
+  flex: 1;
+  accent-color: var(--ink);
+  height: 4px;
+  cursor: pointer;
+}
+
+.swatch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2px;
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background: var(--swatch);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s var(--spring), box-shadow 0.15s ease;
+}
+
+.swatch.active {
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 3.5px var(--ink);
+  transform: scale(1.06);
+}
+
+.swatch-custom {
+  background: conic-gradient(#EF4444, #F59E0B, #10B981, #3B82F6, #8B5CF6, #EF4444);
+  overflow: hidden;
+  position: relative;
+}
+
+.swatch-custom input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.seg-control {
+  display: flex;
+  background: rgba(0, 0, 0, 0.055);
+  border-radius: 10px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.seg-btn.active {
+  background: #FFFFFF;
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.10);
+}
+
+.pop-danger-btn {
+  width: 100%;
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  background: #FEF2F2;
+  color: var(--danger);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.pop-doc-meta {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.pop-doc-title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pop-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pop-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.zoom-bar {
+  display: grid;
+  grid-template-columns: 34px 1fr 1fr 34px;
+  gap: 4px;
+}
+
+.mini-btn {
+  height: 28px;
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mini-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bookmarks-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  max-height: 72px;
+  overflow-y: auto;
+}
+
+.bm-chip {
+  border: 1px solid var(--line);
+  background: #FFFFFF;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bm-chip.current {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.empty-hint {
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+
+.pop-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding-top: 2px;
+}
+
+.action-pill {
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s var(--spring), background 0.15s ease;
+}
+
+.action-pill:active {
+  transform: scale(0.96);
+}
+
+.action-pill.active {
+  background: #F2F2F7;
+  border-color: var(--ink);
+}
+
+.action-primary {
+  background: var(--ink);
+  color: #FFFFFF;
+  border-color: var(--ink);
+}
+
+.jump-form {
+  display: flex;
+  gap: 6px;
+}
+
+.jump-input {
+  flex: 1;
+  min-width: 0;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 0 8px;
+  font-size: 13px;
+  outline: none;
+}
+
+.jump-go {
+  height: 30px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* iOS Sheet & Toast */
+.ios-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.26);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: end center;
+  padding: 16px 16px calc(20px + var(--safe-bottom));
+}
+
+.ios-sheet-card {
+  width: 100%;
+  max-width: 360px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-pop);
+}
+
+.ios-sheet-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.ios-sheet-card p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.ios-sheet-card .action-pill {
+  width: 100%;
+}
+
+.toast {
+  position: fixed;
+  top: calc(16px + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 100;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.88);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.28s var(--spring);
+  white-space: nowrap;
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Mobile Compact Refinements */
+@media (max-width: 520px) {
+  .dock-bar {
+    padding: 4px 5px;
+    gap: 1px;
+  }
+  .dock-btn {
+    width: 31px;
+    height: 31px;
+  }
+  .dock-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+  .page-pill {
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+
+/* ==========================================================================
+   PHASE 2 — Virtualized PDF Page Slots, Single-Page Focus & Eye-Care Polish
+   ========================================================================== */
+
+.pdf-viewport[data-view="single"] .pages-container {
+  justify-content: center;
+  min-height: calc(100% - 8px);
+}
+
+.pdf-page-slot {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  contain: layout style paint;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pdf-page-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pdf-page-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 0.22s ease;
+}
+
+/* Phase 3 Ink Overlay Layer Hook (Sits cleanly above PDF canvas) */
+.ink-layer-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  touch-action: auto;
+}
+
+.ink-layer-canvas.ink-active {
+  pointer-events: auto;
+  touch-action: none;
+}
+
+/* Subtle Page Number Watermark While Slot Loads */
+.page-slot-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-faint);
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.pdf-page-slot.rendered .page-slot-num {
+  opacity: 0;
+}
+
+/* Minimalist Top-Right Crimson Bookmark Ribbon */
+.page-bookmark-flag {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  z-index: 4;
+  width: 11px;
+  height: 18px;
+  background: var(--danger);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.26s var(--spring);
+}
+
+.pdf-page-slot.is-bookmarked .page-bookmark-flag {
+  opacity: 0.92;
+  transform: translateY(0);
+}
+
+/* Eye-Care Slot Surfaces (Prevents harsh white flash in Paper / Night modes) */
+.pdf-viewport[data-filter="paper"] .pdf-page-slot {
+  background: #F6F0E3;
+  box-shadow: 0 2px 10px rgba(72, 54, 24, 0.08), 0 0 0 1px rgba(72, 54, 24, 0.06);
+}
+
+.pdf-viewport[data-filter="night"] .pdf-page-slot {
+  background: #1B1B1E;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.pdf-viewport[data-filter="night"] .pdf-page-canvas {
+  filter: invert(0.91) hue-rotate(180deg) brightness(0.96) contrast(0.94);
+}
+
+/* Minimal Opening Spinner */
+.pdf-loading-pill {
+  margin: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-dock);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.pdf-spinner {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--ink);
+  animation: folioSpin 0.7s linear infinite;
+}
+
+@keyframes folioSpin {
+  to { transform: rotate(360deg); }
+}

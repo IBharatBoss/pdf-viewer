@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F5F5F7" />
+    </linearGradient>
+    <filter id="docShadow" x="-15%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.10" />
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="none" stroke="#E5E5EA" stroke-width="4" />
+  
+  <g filter="url(#docShadow)">
+    <path d="M138 78 H308 L394 164 V414 C394 429 382 442 366 442 H138 C122 442 110 429 110 414 V106 C110 90 122 78 138 78 Z" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="4" />
+    <path d="M308 78 V142 C308 154 318 164 330 164 H394 Z" fill="#EFEFF4" />
+  </g>
+  
+  <rect x="152" y="156" width="116" height="14" rx="7" fill="#E5E5EA" />
+  <rect x="152" y="192" width="186" height="14" rx="7" fill="#E5E5EA" />
+  <rect x="152" y="228" width="150" height="14" rx="7" fill="#EFEFF4" />
+  
+  <rect x="92" y="276" width="236" height="106" rx="28" fill="#DC2626" />
+  <text x="210" y="351" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, &#39;SF Pro Display&#39;, &#39;Segoe UI&#39;, sans-serif" font-size="72" font-weight="800" letter-spacing="4">PDF</text>
+</svg>

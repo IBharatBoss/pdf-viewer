@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Folio PDF" />
+  <title>Folio — PDF Reader</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- ================= HOME VIEW (Pure White, Zero Tool Clutter) ================= -->
+  <main id="home-view" class="home-view" aria-label="Home">
+    <header class="home-header">
+      <div class="brand-mark">
+        <span class="brand-badge" aria-hidden="true">PDF</span>
+        <span class="brand-name">Folio</span>
+      </div>
+      <div class="home-actions">
+        <span id="offline-pill" class="status-pill" hidden>Offline Ready</span>
+        <button id="btn-install" class="install-pill" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>
+          <span>Install App</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="home-center">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Open PDF document">
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M14 2H7a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7z"/>
+            <path d="M14 2v5h5"/>
+            <path d="M12 18v-6m-3 3h6"/>
+          </svg>
+        </div>
+        <h1 class="dropzone-title">Open a PDF</h1>
+        <p class="dropzone-sub">Tap to browse or drop a file anywhere</p>
+        <input id="file-input" type="file" accept="application/pdf,.pdf" hidden />
+      </div>
+
+      <section id="library-section" class="library-section" hidden>
+        <div class="library-header">
+          <h2>Offline Library</h2>
+          <span id="library-count" class="library-count">0</span>
+        </div>
+        <ul id="library-list" class="library-list" role="list"></ul>
+      </section>
+    </section>
+  </main>
+
+  <!-- ================= READER VIEW (Distraction-Free Canvas) ================= -->
+  <section id="reader-view" class="reader-view" hidden aria-label="PDF Reader">
+    <div id="pdf-viewport" class="pdf-viewport" data-filter="white" data-view="continuous">
+      <div id="pages-container" class="pages-container"></div>
+    </div>
+
+    <!-- Desktop Custom Ink Cursor -->
+    <div id="ink-cursor" class="ink-cursor" aria-hidden="true"></div>
+
+    <!-- Single Floating Corner Icon (Collapsed Dock State) -->
+    <button id="dock-fab" class="dock-fab" type="button" aria-label="Open tools" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="6" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+        <circle cx="18" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+      </svg>
+      <span id="fab-dot" class="fab-dot" hidden></span>
+    </button>
+
+    <!-- ================= LIQUID-GLASS MORPHING DOCK ================= -->
+    <div id="dock-shell" class="dock-shell" role="toolbar" aria-label="PDF Tools">
+
+      <!-- Popover: Pencil Settings -->
+      <div id="popover-pencil" class="popover" hidden role="dialog" aria-label="Pencil settings">
+        <div class="pop-row">
+          <span class="pop-label">Size</span>
+          <input id="pencil-size" class="pop-slider" type="range" min="2" max="32" step="1" value="10" />
+          <span id="pencil-size-val" class="pop-val">10px</span>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">Opacity</span>
+          <input id="pencil-opacity" class="pop-slider" type="range" min="20" max="100" step="5" value="100" />
+          <span id="pencil-opacity-val" class="pop-val">100%</span>
+        </div>
+        <div class="swatch-row" id="pencil-swatches">
+          <button class="swatch active" type="button" data-color="#111111" style="--swatch:#111111" aria-label="Ink Black"></button>
+          <button class="swatch" type="button" data-color="#1D4ED8" style="--swatch:#1D4ED8" aria-label="Royal Blue"></button>
+          <button class="swatch" type="button" data-color="#DC2626" style="--swatch:#DC2626" aria-label="Crimson"></button>
+          <button class="swatch" type="button" data-color="#15803D" style="--swatch:#15803D" aria-label="Forest Green"></button>
+          <button class="swatch" type="button" data-color="#F59E0B" style="--swatch:#F59E0B" aria-label="Highlighter Amber"></button>
+          <label class="swatch swatch-custom" title="Custom color">
+            <input id="pencil-color-custom" type="color" value="#111111" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Popover: Eraser Settings -->
+      <div id="popover-eraser" class="popover" hidden role="dialog" aria-label="Eraser settings">
+        <div class="seg-control" id="eraser-mode-group">
+          <button class="seg-btn active" type="button" data-eraser-mode="stroke">Stroke Wipe</button>
+          <button class="seg-btn" type="button" data-eraser-mode="precision">Precision</button>
+        </div>
+        <div class="pop-row" id="eraser-size-row">
+          <span class="pop-label">Radius</span>
+          <input id="eraser-size" class="pop-slider" type="range" min="8" max="48" step="2" value="18" />
+          <span id="eraser-size-val" class="pop-val">18px</span>
+        </div>
+        <button id="btn-clear-page" class="pop-danger-btn" type="button">Clear Current Page Ink</button>
+      </div>
+
+      <!-- Popover: Page Jump -->
+      <div id="popover-jump" class="popover popover-compact" hidden role="dialog" aria-label="Jump to page">
+        <form id="page-jump-form" class="jump-form">
+          <input id="page-jump-input" class="jump-input" type="number" min="1" inputmode="numeric" placeholder="Page" />
+          <button class="jump-go" type="submit">Go</button>
+        </form>
+      </div>
+
+      <!-- Popover: More (Zoom, View Mode, Eye-Care Filter, Bookmarks, Export) -->
+      <div id="popover-more" class="popover popover-wide" hidden role="dialog" aria-label="More options">
+        <div class="pop-doc-meta">
+          <span id="doc-title-label" class="pop-doc-title">Document.pdf</span>
+        </div>
+
+        <!-- Zoom Controls -->
+        <div class="pop-section">
+          <div class="pop-section-head">
+            <span>Zoom</span>
+            <span id="zoom-label" class="pop-val">Fit</span>
+          </div>
+          <div class="zoom-bar">
+            <button id="btn-zoom-out" class="mini-btn" type="button" aria-label="Zoom out">−</button>
+            <button id="btn-fit-width" class="mini-btn active" type="button">Width</button>
+            <button id="btn-fit-page" class="mini-btn" type="button">Page</button>
+            <button id="btn-zoom-in" class="mini-btn" type="button" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+
+        <!-- View Mode -->
+        <div class="pop-section">
+          <div class="pop-section-head"><span>Layout</span></div>
+          <div class="seg-control" id="view-mode-group">
+            <button class="seg-btn active" type="button" data-view-mode="continuous">Continuous</button>
+            <button class="seg-btn" type="button" data-view-mode="single">Single Page</button>
+          </div>
+        </div>
+
+        <!-- Eye-Care Reading Filter -->
+        <div class="pop-section">
+          <div class="pop-section-head"><span>Eye-Care Filter</span></div>
+          <div class="seg-control" id="filter-group">
+            <button class="seg-btn active" type="button" data-filter-mode="white">White</button>
+            <button class="seg-btn" type="button" data-filter-mode="paper">Paper</button>
+            <button class="seg-btn" type="button" data-filter-mode="night">Night</button>
+          </div>
+        </div>
+
+        <!-- Bookmarks -->
+        <div class="pop-section">
+          <div class="pop-section-head">
+            <span>Bookmarks</span>
+            <button id="btn-toggle-bookmark" class="link-btn" type="button">+ Bookmark Page</button>
+          </div>
+          <div id="bookmarks-list" class="bookmarks-chips">
+            <span class="empty-hint">No bookmarks yet</span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="pop-actions-row">
+          <button id="btn-wake-lock" class="action-pill" type="button">Keep Awake</button>
+          <button id="btn-export-pdf" class="action-pill action-primary" type="button">Export PDF</button>
+        </div>
+      </div>
+
+      <!-- Main Compact Dock Bar -->
+      <div id="dock-bar" class="dock-bar">
+        <button id="btn-home" class="dock-btn" type="button" title="Library" aria-label="Back to library">
+          <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <button id="btn-prev" class="dock-btn" type="button" title="Previous page" aria-label="Previous page">
+          <svg viewBox="0 0 24 24"><path d="M14 17l-5-5 5-5"/></svg>
+        </button>
+        <button id="btn-page-jump" class="page-pill" type="button" title="Jump to page">
+          <span id="page-current">1</span><span class="page-slash">/</span><span id="page-total">1</span>
+        </button>
+        <button id="btn-next" class="dock-btn" type="button" title="Next page" aria-label="Next page">
+          <svg viewBox="0 0 24 24"><path d="M10 7l5 5-5 5"/></svg>
+        </button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <!-- Pencil + Live Options Dot -->
+        <div class="tool-unit">
+          <button id="btn-pencil" class="dock-btn" type="button" title="Pencil (P)" aria-label="Toggle pencil" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+          </button>
+          <button id="btn-pencil-opts" class="tool-tune-dot" type="button" title="Pencil options" aria-label="Pencil options" hidden></button>
+        </div>
+
+        <!-- Eraser + Live Mode Badge -->
+        <div class="tool-unit">
+          <button id="btn-eraser" class="dock-btn" type="button" title="Eraser (E)" aria-label="Toggle eraser" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8l9.2-9.2c.8-.8 2-.8 2.8 0l6 6c.8.8.8 2 0 2.8L13.8 20"/></svg>
+          </button>
+          <button id="btn-eraser-opts" class="tool-tune-badge" type="button" title="Eraser options" aria-label="Eraser options" hidden>S</button>
+        </div>
+
+        <button id="btn-undo" class="dock-btn" type="button" title="Undo" aria-label="Undo" disabled>
+          <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+        </button>
+        <button id="btn-redo" class="dock-btn" type="button" title="Redo" aria-label="Redo" disabled>
+          <svg viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
+        </button>
+
+        <span class="dock-sep" aria-hidden="true"></span>
+
+        <button id="btn-rotate" class="dock-btn" type="button" title="Rotate 90° (R)" aria-label="Rotate 90 degrees">
+          <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button id="btn-fullscreen" class="dock-btn" type="button" title="Fullscreen (F)" aria-label="Toggle fullscreen">
+          <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button id="btn-more" class="dock-btn" type="button" title="More options" aria-label="More options">
+          <svg viewBox="0 0 24 24">
+            <circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+            <circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button id="btn-collapse" class="dock-btn dock-btn-subtle" type="button" title="Minimize dock (H)" aria-label="Minimize dock">
+          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal iOS Install Sheet -->
+  <div id="ios-sheet" class="ios-sheet" hidden role="dialog" aria-label="Install on iPhone">
+    <div class="ios-sheet-card">
+      <h3>Install Folio PDF</h3>
+      <p>Tap the <strong>Share</strong> icon in Safari, then choose <strong>Add to Home Screen</strong> for a clean fullscreen app experience.</p>
+      <button id="btn-ios-close" class="action-pill action-primary" type="button">Got it</button>
+    </div>
+  </div>
+
+  <!-- Minimal Floating Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- External Libraries (Pre-cached offline by sw.js for Phase 2 & 3) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+
+  <!-- App Entry Point -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
