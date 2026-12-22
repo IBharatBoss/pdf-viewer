@@ -1,6 +1,4 @@
-/* Folio PDF — 100% Offline Service Worker + Web Share Target Handler */
-
-const SHELL_CACHE = 'folio-shell-v1';
+const SHELL_CACHE = 'folio-shell-v3';
 const CDN_CACHE = 'folio-cdn-v1';
 const SHARE_CACHE = 'folio-shared-v1';
 
@@ -10,6 +8,8 @@ const CORE_ASSETS = [
   './style.css',
   './app.js',
   './pwa-storage.js',
+  './pdf-engine.js',
+  './ink-engine.js',
   './manifest.json',
   './icon.svg'
 ];
